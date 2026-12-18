@@ -61,7 +61,7 @@ index.html
 2. Add `<SeoHead Name="..." Path="/YourTool" Description="..." Keywords="..." />` under the directives, and use an `<h1>` for the tool heading
 3. Use `OutputAndCopyToClipboard` for displaying results
 4. Add a nav entry in `Components/Layout/NavMenu.razor` with a Bootstrap icon (`bi bi-*`)
-5. Add to `wwwroot/sitemap.xml` (same path as `SeoHead`/nav, on https://blazor.mydevtools.org) and update SEO content on `Home.razor` if needed
+5. Nothing to do for the sitemap: `sitemap.xml` is generated on publish (`GenerateSitemapOnPublish` in `MyDevTools.csproj`) from every `<SeoHead Path="...">`. Update SEO content on `Home.razor` if needed
 
 ## Key Dependencies
 
