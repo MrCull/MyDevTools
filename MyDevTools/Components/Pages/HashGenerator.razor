@@ -2,8 +2,10 @@
 @inherits Base.BasePage
 @using System.Security.Cryptography
 
+<SeoHead Name="Hash Generator" Path="/hashGenerator" Description="Generate MD5, SHA-1, SHA-256, SHA-384 and SHA-512 hashes of any text." Keywords="hash generator, MD5, SHA-1, SHA-256, SHA-512, checksum" />
 
-<h3 class="text-center">Hash Generator</h3>
+
+<h1 class="h3 text-center">Hash Generator</h1>
 
 <div class="container">
     <div class="row">
@@ -45,9 +47,8 @@
     private HashAlgorithms selectedAlgorithm = HashAlgorithms.SHA256;
     private string hashResult = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Generate various types of hashes.", "Hash Generator, Dev Tools, Security");
 
         GenerateHash();
     }

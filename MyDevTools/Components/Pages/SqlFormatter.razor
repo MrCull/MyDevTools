@@ -4,7 +4,9 @@
 @using BasicSQLFormatter
 @inject Services.IClipboardService ClipboardService
 
-<h3 class="text-center">Database Query Formatter</h3>
+<SeoHead Name="SQL Formatter" Path="/SqlFormatter" Description="Format and beautify SQL queries so they are clean and readable." Keywords="SQL formatter, SQL beautifier, format SQL query, pretty print SQL" />
+
+<h1 class="h3 text-center">Database Query Formatter</h1>
 
 <div class="container">
     <div class="row">
@@ -28,9 +30,8 @@
     private string inputQuery = "SELECT name, age, department FROM employees INNER JOIN departments ON employees.department_id = departments.id WHERE age > 21 AND (department = 'Engineering' OR department = 'HR') GROUP BY department ORDER BY age DESC;";
     private string formattedQuery = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Make your SQL queries more readable.", "SQL Formatter, Dev Tools, Database Tools");
 
         FormatSQLQuery();
     }

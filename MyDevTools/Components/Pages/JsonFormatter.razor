@@ -2,6 +2,8 @@
 @inherits Base.BasePage
 @inject IJSRuntime JSRuntime
 
+<SeoHead Name="JSON Formatter" Path="/JsonFormatter" Description="Format, beautify and validate JSON with a tree view and syntax highlighting." Keywords="JSON formatter, JSON beautifier, JSON validator, pretty print JSON" />
+
 
 <label for="inputQuery">Input JSON (rest assured, your data stays on your device):</label>
 <br />
@@ -9,9 +11,4 @@
 
 
 @code {
-    protected override async Task OnInitializedAsync()
-    {
-        await UpdateMetaTagsAsync("Easily format and validate your JSON code.", "JSON Formatter, Dev Tools, Code Formatter");
-    }
-
 }

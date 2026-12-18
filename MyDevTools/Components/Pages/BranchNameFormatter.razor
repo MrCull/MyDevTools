@@ -2,7 +2,9 @@
 @inherits Base.BasePage
 @inject Services.IClipboardService ClipboardService
 
-<h3 class="text-center">Git Branch Name Formatter</h3>
+<SeoHead Name="Git Branch Name Formatter" Path="/BranchNameFormatter" Description="Turn a ticket title into a clean, valid Git branch name." Keywords="git branch name, branch name formatter, git tools" />
+
+<h1 class="h3 text-center">Git Branch Name Formatter</h1>
 
 <div class="container">
     <div class="row">
@@ -26,9 +28,8 @@
     private string inputString = "Feature 12345 : Example work item name";
     private string formattedString = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Format a string to be used as a Git branch name.", "Git Branch Name Formatter, Dev Tools, Git Tools");
 
         FormatGitBranchName();
     }

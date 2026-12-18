@@ -2,7 +2,7 @@
 @inherits Base.BasePage
 @using System.Text
 
-<PageTitle>ISO 6346 Container ID Generator - My Dev Tools</PageTitle>
+<SeoHead Name="Container ID Generator" Path="/containerIds" Description="Generate valid ISO 6346 shipping container IDs with correctly calculated check digits." Keywords="ISO 6346, container ID generator, container number, check digit" />
 
 <section class="tool-heading">
     <span class="heading-icon bi bi-box-seam" aria-hidden="true"></span>
@@ -63,11 +63,8 @@
         "AZLU", "EISU", "BSIU", "NYKU", "YMLU"
     ];
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync(
-            "Generate valid ISO 6346 shipping container IDs with correctly calculated check digits.",
-            "ISO 6346, Container IDs, Check Digit, Developer Tools");
         GenerateCodes();
     }
 

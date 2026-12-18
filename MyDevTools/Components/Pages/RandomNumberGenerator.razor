@@ -2,7 +2,9 @@
 @inherits Base.BasePage
 @inject Services.IClipboardService ClipboardService
 
-<h3 class="text-center">Random Numbers</h3>
+<SeoHead Name="Random Number Generator" Path="/randomNumberGenerator" Description="Generate random numbers within a custom range." Keywords="random number generator, random numbers, number picker" />
+
+<h1 class="h3 text-center">Random Numbers</h1>
 
 
 <div class="container">
@@ -38,9 +40,8 @@
     private List<int> generatedNumbers = new List<int>();
     private string generatedNumbersText = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Generate random numbers for various purposes.", "Random Numbers, Dev Tools, Math Tools");
 
         base.OnInitialized();
 

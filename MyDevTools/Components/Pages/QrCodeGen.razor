@@ -4,7 +4,9 @@
 @using System.Security.Cryptography
 @inject NavigationManager NavigationManager
 
-<h3 class="text-center">QR Code Generator</h3>
+<SeoHead Name="QR Code Generator" Path="/QrCodeGen" Description="Create a QR code from any text or URL." Keywords="QR code generator, create QR code, URL to QR code" />
+
+<h1 class="h3 text-center">QR Code Generator</h1>
 
 <div class="container">
     <div class="row">
@@ -34,10 +36,9 @@
     public string QRCodeText { get; set; }
     public string QRCodeSvg { get; set; }
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
         base.OnInitialized();
-        await UpdateMetaTagsAsync("Generate QR codes with ease.", "QR Code Generator, Dev Tools, Web Tools");
 
         QRCodeText = NavigationManager.Uri; // Set the QRCodeText to the current URL
         GenerateQRCode(); // Automatically generate the QR Code

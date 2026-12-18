@@ -43,7 +43,7 @@ index.html
 
 **Routing**: Blazor file-based routing — component filename = URL path. `Home.razor` → `/`, `GuidGenerator.razor` → `/GuidGenerator`.
 
-**Page base class**: Most tool pages inherit from `BasePage.razor` (`Components/Pages/Base/`), which provides `UpdateMetaTagsAsync(description, keywords)` for SEO meta tag updates via JS interop into `wwwroot/js/Seo.js`.
+**Page base class**: Most tool pages inherit from `BasePage.razor` (`Components/Pages/Base/`), (a thin `ComponentBase` with `IJSRuntime`). SEO is per page via the `<SeoHead Name=... Path=... Description=... Keywords=... />` component (`Components/Pages/Components/SeoHead.razor`): it sets the title, canonical, Open Graph and JSON-LD through `HeadOutlet`, and updates the static description/keywords tags in `index.html` via `wwwroot/js/Seo.js`.
 
 **Shared components** (in `Components/Pages/Components/`):
 - `OutputAndCopyToClipboard.razor` — renders tool output with a copy-to-clipboard button (3s confirmation via `ClipboardService`)
@@ -51,17 +51,17 @@ index.html
 
 **Services** (registered as scoped in `Program.cs`):
 - `IClipboardService` / `ClipboardService` — clipboard access via JS interop
-- `SeoService` — generates schema.org JSON-LD structured data
+- `SeoService` (static, not DI) — site URL constants and schema.org JSON-LD builders
 
 **JSON Formatter exception**: The JSON tool loads `wwwroot/iframepages/jsonformatter.html` inside an iframe and uses `wwwroot/js/JsonEditor.js` (a large third-party JS editor library) rather than the standard Blazor component pattern.
 
 ## Adding a New Tool
 
 1. Create `Components/Pages/YourTool.razor` — inherit from `BasePage`, add `@page "/yourtool"` directive
-2. Call `UpdateMetaTagsAsync(description, keywords)` in `OnAfterRenderAsync`
+2. Add `<SeoHead Name="..." Path="/YourTool" Description="..." Keywords="..." />` under the directives, and use an `<h1>` for the tool heading
 3. Use `OutputAndCopyToClipboard` for displaying results
 4. Add a nav entry in `Components/Layout/NavMenu.razor` with a Bootstrap icon (`bi bi-*`)
-5. Add to `wwwroot/sitemap.xml` and update SEO content on `Home.razor` if needed
+5. Add to `wwwroot/sitemap.xml` (same path as `SeoHead`/nav, on https://blazor.mydevtools.org) and update SEO content on `Home.razor` if needed
 
 ## Key Dependencies
 
