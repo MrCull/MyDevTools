@@ -2,8 +2,10 @@
 @inherits Base.BasePage
 @inject NavigationManager NavigationManager
 
+<SeoHead Name="URL Encoder / Decoder" Path="/UrlEncoderDecoder" Description="Encode and decode URLs and query strings with proper percent-escaping." Keywords="URL encoder, URL decoder, percent encoding, encode URL" />
 
-<h3 class="text-center">URL Encoder/Decoder</h3>
+
+<h1 class="h3 text-center">URL Encoder/Decoder</h1>
 
 <div class="container">
     <div class="row">
@@ -28,10 +30,9 @@
     private string inputUrl = "";
     private string processedUrl = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
         base.OnInitialized();
-        await UpdateMetaTagsAsync("Encode or decode URLs.", "URL Encoder, URL Decoder, Dev Tools, Web Tools");
 
         inputUrl = NavigationManager.Uri;
 

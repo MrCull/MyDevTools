@@ -5,7 +5,9 @@
 @using MyDevTools.Components.Pages.Components
 @inject Services.IClipboardService ClipboardService
 
-<h3 class="text-center">Diff Checker</h3>
+<SeoHead Name="Diff Checker" Path="/DiffChecker" Description="Compare two blocks of text or code side by side and highlight every difference." Keywords="diff checker, text compare, code compare, diff tool" />
+
+<h1 class="h3 text-center">Diff Checker</h1>
 <p>Rest assured, your data stays on your device</p>
 
 <div class="container">
@@ -40,9 +42,8 @@
     private string text2 = "";
     private SideBySideDiffModel diffModel;
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Compare code and text to find differences.", "Diff Checker, Dev Tools, Code Comparison");
 
  //       text1 = $"Example unchanged.{Environment.NewLine}Example changed.{Environment.NewLine}Example gone.{Environment.NewLine}";
  //       text2 = $"Example unchanged.{Environment.NewLine}Example CHANGED.{Environment.NewLine}{Environment.NewLine}Example new.";

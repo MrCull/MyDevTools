@@ -1,0 +1,47 @@
+@using MyDevTools.Services
+@inject IJSRuntime JSRuntime
+
+@* Per-page SEO: title, canonical, Open Graph and JSON-LD go through HeadOutlet.
+   description/keywords already exist as static tags in index.html (so crawlers that
+   skip JavaScript still see them), and are updated in place to avoid duplicates. *@
+<PageTitle>@FullTitle</PageTitle>
+<HeadContent>
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="@Url" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="@SeoService.SiteName" />
+    <meta property="og:url" content="@Url" />
+    <meta property="og:title" content="@FullTitle" />
+    <meta property="og:description" content="@FullDescription" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="@FullTitle" />
+    <meta name="twitter:description" content="@FullDescription" />
+    <script type="application/ld+json">@((MarkupString)(JsonLd ?? SeoService.ToolJsonLd(Name, Path, FullDescription)))</script>
+</HeadContent>
+
+@code {
+    /// <summary>Tool name, e.g. "JSON Formatter".</summary>
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    /// <summary>Canonical route, matching sitemap.xml and the nav menu, e.g. "/JsonFormatter".</summary>
+    [Parameter, EditorRequired] public string Path { get; set; } = "";
+    /// <summary>What the tool does. The privacy blurb is appended unless AppendPrivacyBlurb is false.</summary>
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter] public bool AppendPrivacyBlurb { get; set; } = true;
+    [Parameter] public string Keywords { get; set; } = "";
+    /// <summary>Overrides the generated "{Name} - Free Online Tool | My Dev Tools" title.</summary>
+    [Parameter] public string? Title { get; set; }
+    /// <summary>Overrides the generated WebApplication JSON-LD.</summary>
+    [Parameter] public string? JsonLd { get; set; }
+
+    private string FullTitle => Title ?? $"{Name} - Free Online Tool | {SeoService.SiteName}";
+    private string FullDescription => AppendPrivacyBlurb ? $"{Description} {SeoService.PrivacyBlurb}" : Description;
+    private string Url => SeoService.AbsoluteUrl(Path);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JSRuntime.InvokeVoidAsync("updateMetaTags", FullDescription, Keywords);
+        }
+    }
+}

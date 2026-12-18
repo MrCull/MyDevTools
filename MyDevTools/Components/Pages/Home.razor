@@ -1,20 +1,9 @@
-@page "/"
+﻿@page "/"
 @using MyDevTools.Services
-@inject SeoService SeoService
 
-<PageTitle>My Dev Tools - Free Online Developer Tools</PageTitle>
-<HeadContent>
-    <meta name="description" content="Free online developer tools including JSON formatter, SQL formatter, GUID generator, hash generator, and more. All processing done locally in your browser - no data sent over the internet." />
-    <meta name="keywords" content="developer tools, JSON formatter, SQL formatter, GUID generator, hash generator, URL encoder, QR code generator, JWT decoder, developer utilities" />
-    <meta property="og:title" content="My Dev Tools - Free Online Developer Tools" />
-    <meta property="og:description" content="Free online developer tools including JSON formatter, SQL formatter, GUID generator, hash generator, and more. All processing done locally in your browser." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mydevtools.org" />
-    <link rel="canonical" href="https://mydevtools.org" />
-    <script type="application/ld+json">
-        @SeoService.GetStructuredData()
-    </script>
-</HeadContent>
+<SeoHead Name="@SeoService.SiteName" Path="/" Title="My Dev Tools - Free, Private Online Developer Tools"
+         Description="@HomeDescription" AppendPrivacyBlurb="false" JsonLd="@SeoService.WebsiteJsonLd(HomeDescription)"
+         Keywords="developer tools, JSON formatter, SQL formatter, diff checker, GUID generator, hash generator, URL encoder, QR code generator, JWT decoder, cron generator" />
 
 <section class="hero-section" aria-label="Introduction">
     <div class="container hero-content">
@@ -124,6 +113,7 @@
 </section>
 
 @code {
+    private const string HomeDescription = "Free online developer tools that run entirely in your browser: JSON formatter, diff checker, SQL formatter, GUID, hash and QR code generators, URL encoder, JWT decoder, cron generator and more. No data is sent over the internet.";
     protected override void OnInitialized()
     {
     }

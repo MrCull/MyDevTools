@@ -4,7 +4,9 @@
 @inject Services.IClipboardService ClipboardService
 @inherits Base.BasePage
 
-<h3 class="text-center">JWT Decoder</h3>
+<SeoHead Name="JWT Decoder" Path="/JwtDecoder" Description="Decode JSON Web Tokens and inspect their header and claims." Keywords="JWT decoder, decode JWT, JSON web token, JWT claims" />
+
+<h1 class="h3 text-center">JWT Decoder</h1>
 
 <div class="container">
     <div class="row">
@@ -28,9 +30,8 @@
     private string inputToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.S5CmpIhks5H_I8HWiRgEzhuHRCXLzguG6zGZtRjG5oA";
     private string decodedJson = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Decode JWTs.", "JWT Decoder, Dev Tools, Web Tools");
 
         DecodeJwt();
     }

@@ -2,7 +2,9 @@
 @inject Services.IClipboardService ClipboardService
 @inherits Base.BasePage
 
-<h3 class="text-center">Cron Expression Generator</h3>
+<SeoHead Name="Cron Expression Generator" Path="/CronGenerator" Description="Build and understand cron expressions with a visual editor." Keywords="cron generator, cron expression, crontab, cron schedule" />
+
+<h1 class="h3 text-center">Cron Expression Generator</h1>
 
 <div class="container">
     <div class="row">
@@ -77,9 +79,8 @@
     private string cronExpression = "";
     private string copyConfirmationMessage = "";
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Generate cron expressions with ease.", "Cron Expression Generator, Dev Tools, Web Tools");
 
         base.OnInitialized();
         GenerateCronExpression();

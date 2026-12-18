@@ -2,7 +2,9 @@
 @inherits Base.BasePage
 @inject Services.IClipboardService ClipboardService
 
-<h3 class="text-center">GUID Generator</h3>
+<SeoHead Name="GUID Generator" Path="/GuidGenerator" Description="Generate one or many GUIDs / UUIDs in the format you need." Keywords="GUID generator, UUID generator, generate GUID, random UUID" />
+
+<h1 class="h3 text-center">GUID Generator</h1>
 
 <div class="container">
     <div class="row">
@@ -43,9 +45,8 @@
     private int quantity = 1;
     private List<string> guidResults = new();
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
-        await UpdateMetaTagsAsync("Generate GUIDs with ease.", "GUID Generator, Dev Tools, Identifier");
 
         GenerateGUID();
     }
