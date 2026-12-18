@@ -45,4 +45,54 @@
     </Content>
   </ItemGroup>
 
+  <!-- sitemap.xml is generated on publish from each page's <SeoHead Path="..."> (the same
+       path used for its canonical URL), so there is no hand-maintained sitemap to forget. -->
+  <PropertyGroup>
+    <SitemapBaseUrl>https://blazor.mydevtools.org</SitemapBaseUrl>
+  </PropertyGroup>
+
+  <UsingTask TaskName="GenerateSitemap" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <RazorFiles ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <BaseUrl ParameterType="System.String" Required="true" />
+      <OutputFile ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var pathPattern = new Regex("<SeoHead\\b[^>]*?\\bPath=\"([^\"]+)\"", RegexOptions.Singleline);
+        var paths = RazorFiles
+            .SelectMany(file => pathPattern.Matches(File.ReadAllText(file.ItemSpec)).Cast<Match>().Select(m => m.Groups[1].Value))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(path => path == "/" ? "" : path, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (!paths.Contains("/"))
+        {
+            Log.LogError("GenerateSitemap: no <SeoHead Path=\"/\"> found; the home page must use SeoHead.");
+            return false;
+        }
+        var lastmod = DateTime.UtcNow.ToString("yyyy-MM-dd");
+        var urls = paths.Select(path =>
+            "  <url>\n" +
+            "    <loc>" + BaseUrl.TrimEnd('/') + path + "</loc>\n" +
+            "    <lastmod>" + lastmod + "</lastmod>\n" +
+            "    <changefreq>" + (path == "/" ? "weekly" : "monthly") + "</changefreq>\n" +
+            "    <priority>" + (path == "/" ? "1.0" : "0.8") + "</priority>\n" +
+            "  </url>");
+        Directory.CreateDirectory(Path.GetDirectoryName(OutputFile));
+        File.WriteAllText(OutputFile,
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
+            "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" +
+            string.Join("\n", urls) + "\n</urlset>\n");
+        Log.LogMessage(MessageImportance.High, "Generated " + OutputFile + " with " + paths.Count + " URLs");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GenerateSitemapOnPublish" AfterTargets="Publish">
+    <GenerateSitemap RazorFiles="@(Content->WithMetadataValue('Extension', '.razor'))" BaseUrl="$(SitemapBaseUrl)" OutputFile="$(PublishDir)wwwroot/sitemap.xml" />
+  </Target>
+
 </Project>
