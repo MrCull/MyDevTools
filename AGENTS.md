@@ -43,7 +43,7 @@ index.html
 
 **Routing**: Blazor file-based routing — component filename = URL path. `Home.razor` → `/`, `GuidGenerator.razor` → `/GuidGenerator`.
 
-**Page base class**: Most tool pages inherit from `BasePage.razor` (`Components/Pages/Base/`), (a thin `ComponentBase` with `IJSRuntime`). SEO is per page via the `<SeoHead Name=... Path=... Description=... Keywords=... />` component (`Components/Pages/Components/SeoHead.razor`): it sets the title, canonical, Open Graph and JSON-LD through `HeadOutlet`, and updates the static description/keywords tags in `index.html` via `wwwroot/js/Seo.js`.
+**Page base class**: Most tool pages inherit from `BasePage.razor` (`Components/Pages/Base/`), a thin `ComponentBase` with `IJSRuntime`. SEO is per page via the `<SeoHead Name=... Path=... Description=... Keywords=... />` component (`Components/Pages/Components/SeoHead.razor`): it sets the title, canonical, Open Graph and JSON-LD through `HeadOutlet`, and updates the static description/keywords tags in `index.html` via `wwwroot/js/Seo.js`.
 
 **Shared components** (in `Components/Pages/Components/`):
 - `OutputAndCopyToClipboard.razor` — renders tool output with a copy-to-clipboard button (3s confirmation via `ClipboardService`)
